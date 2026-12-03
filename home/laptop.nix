@@ -15,6 +15,7 @@
   };
 
   programs.password-store.enable = true;
+  programs.password-store.settings = { PASSWORD_STORE_DIR = "$XDG_DATA_HOME/password-store"; };
   # services.syncthing.enable = true;
 
   home.pointerCursor = {
@@ -30,7 +31,10 @@
   };
 
   fonts.fontconfig.enable = true;
+
   programs.firefox.enable = true;
+  programs.firefox.configPath = ".mozilla/firefox";
+
   services.mako.enable = true;
   services.mako.settings = {
     "mode=dnd" = {

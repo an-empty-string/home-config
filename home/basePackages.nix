@@ -57,6 +57,7 @@
     pv
     pwgen
     pyright
+    qrencode
     rclone
     redis
     rmapi
@@ -82,7 +83,7 @@
 
     weechat
 
-    (python312.withPackages (p: with p; [
+    (python314.withPackages (p: with p; [
       # aiomqtt
       arrow
       awacs
@@ -112,8 +113,6 @@
 
       pyproj
       shapely
-
-      tris-config
     ]))
   ]) ++ (with unstable; [
     cloudflared

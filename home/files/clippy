@@ -85,6 +85,11 @@ def paste(n: int):
     notify(f"clippy: pasted", menuval(xs[n]))
 
 
+def paste_text(x: str):
+    run("wl-copy", inp=x)
+    notify("clippy: pasted text")
+
+
 def send(to: str):
     run(f"mosquitto_pub -h {to} -q 2 -s -t clippy", inp=run("wl-paste").rstrip("\n"))
 
@@ -111,11 +116,16 @@ def menuval(x):
 
 def dmenu(ispop=False):
     entries = read()
-    if not entries:
-        notify("clippy: nothing in buffer!")
-        return
 
     ilist = [f"{idx:3}   {menuval(val)}" for idx, val in enumerate(entries)]
+
+    shortcuts = []
+    with open(os.path.expanduser("~/shortcuts")) as f:
+        for line in f:
+            if line.strip():
+                shortcuts.append(line.strip().split(maxsplit=1))
+
+    ilist.extend([f"shortcut {name}: {val}" for name, val in shortcuts])
 
     ilist.append("!clear")
     ilist.append("!paste" if ispop else "!pop")
@@ -126,7 +136,9 @@ def dmenu(ispop=False):
     result = run(f"rofi -dmenu -p {prompt}", inp=inp)
 
     result = result.split()
-    if result[0].startswith("!"):
+    if result[0] == "shortcut":
+        paste_text(" ".join(result[2:]))
+    elif result[0].startswith("!"):
         {
             "!clear": clear,
             "!pop": functools.partial(dmenu, ispop=True),

@@ -9,7 +9,7 @@
       XDG_CURRENT_DESKTOP = "sway";
     };
 
-    initExtraFirst = ''
+    initContent = ''
       setopt extended_glob
 
       promptColor="green"
@@ -23,9 +23,7 @@
           export SSH_AUTH_SOCK=$authSockCandidate
         fi
       fi
-    '';
 
-    initExtra = ''
       eval "$(direnv hook zsh)"
       alias ls="ls --color=auto"
       precmd() {

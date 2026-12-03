@@ -71,6 +71,7 @@
 
       floating.criteria = [
         { title = "Firefox — Sharing Indicator"; }
+        { title = "annotate_toolbar"; }
       ];
 
       assigns = {

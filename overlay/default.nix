@@ -16,19 +16,6 @@ self: super: {
     '';
   });
 
-  python312 = super.python312.override {
-    packageOverrides = (pself: psuper: {
-      tris-config = psuper.buildPythonPackage {
-        name = "tris-config";
-        src = pkgs/tris-config;
-        propagatedBuildInputs = with super.python312.pkgs; [ click redis ];
-
-        pyproject = true;
-        build-system = [ super.python312.pkgs.setuptools ];
-      };
-    });
-  };
-
   weechat = super.weechat.override {
     configure = { availablePlugins, ...}: {
       plugins = with availablePlugins; [

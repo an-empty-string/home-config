@@ -30,7 +30,7 @@
     inkscape
     keepassxc
     libnotify
-    logseq
+    # logseq
     networkmanager_dmenu
     obs-studio
     opencode

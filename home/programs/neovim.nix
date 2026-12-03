@@ -8,6 +8,9 @@
     vimAlias = true;
     vimdiffAlias = true;
 
+    withRuby = true;
+    withPython3 = true;
+
     extraPackages = [pkgs.pyright];
 
     extraPython3Packages = (ps: with ps; [
@@ -81,8 +84,8 @@
       autocmd InsertLeave * :set relativenumber
 
       " Reasonably autoformat
-      autocmd BufWritePre *.py :Isort
-      autocmd BufWritePre *.py :Black
+      " autocmd BufWritePre *.py :Isort
+      " autocmd BufWritePre *.py :Black
 
       " Two space tabs in YAML and nix files
       autocmd FileType yaml setlocal ts=2 sw=2
@@ -90,7 +93,7 @@
 
       " Maps
       nmap <silent> <Leader>h :set nohlsearch<CR>
-      nmap <silent> <Leader>af :Black<CR>
+      nmap <silent> <Leader>af :Isort<CR>:Black<CR>
 
       let g:gruvbox_italic = '1'
       let g:gruvbox_contrast_dark = 'hard'
@@ -148,6 +151,8 @@
       rainbow
 
       ctrlp-vim
+
+      nvim-lspconfig
 
       (nvim-treesitter.withPlugins (p: with p; [
         nix
