@@ -17,21 +17,21 @@
     direnv
     dos2unix
     exiftool
-    ffmpeg
+    ffmpeg-headless
     file
     fzf
     gcc
     gdal
     geos
     gnumake
-    google-cloud-sdk
+    # google-cloud-sdk
     graphqurl
     html-tidy
     htop
     imagemagick
     inetutils
     iperf3
-    jdk
+    # jdk
     jq
     unstable.keyd
     lftp
@@ -70,7 +70,7 @@
     step-cli
     sqlite-interactive
     unzip
-    unstable.visidata
+    visidata
     wget
     xmlsec
     xmlstarlet
@@ -99,7 +99,7 @@
       lxml
       mysqlclient
       psycopg2
-      pygame
+      # pygame
       pyserial
       pytest
       pyyaml
