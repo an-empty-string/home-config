@@ -55,6 +55,7 @@
     wireshark
     wl-clipboard
     wob
+    workflowy
     xdg-desktop-portal-wlr
     zathura
     zoom-us

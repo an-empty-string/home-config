@@ -37,9 +37,10 @@
 
   # Language, console, keyboard layout setup
   i18n.defaultLocale = "en_US.UTF-8";
+
   console = {
-    font = "Lat2-Terminus16";
-    keyMap = "us";
+    font = "ter-i22b";
+    packages = with pkgs; [ terminus_font ];
   };
 
   # Users

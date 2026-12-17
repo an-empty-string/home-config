@@ -1,5 +1,6 @@
 self: super: {
   glauth = super.callPackage ./pkgs/glauth {};
+  workflowy = super.callPackage ./pkgs/workflowy {};
 
   keyd = super.keyd.overrideAttrs (old: {
     src = super.fetchFromGitHub {
