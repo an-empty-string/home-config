@@ -14,7 +14,6 @@
     binwalk
     cmake
     delta
-    diffoscope
     direnv
     dos2unix
     exiftool

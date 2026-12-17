@@ -80,41 +80,6 @@
         root = "/var/www/f";
       };
     };
-
-    virtualHosts."districts.socialism.gay" = {
-      forceSSL = true;
-      enableACME = true;
-      locations."/" = {
-        proxyPass = "http://127.0.0.1:8089";
-        extraConfig = ''
-          if ($request_method = 'OPTIONS') {
-            add_header 'Access-Control-Allow-Origin' '*';
-            add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS';
-            add_header 'Access-Control-Max-Age' 1728000;
-            return 204;
-         }
-
-        add_header X-Clacks-Overhead "GNU Kathryn Jeannette Wilson";
-        add_header 'Access-Control-Allow-Origin' '*';
-        add_header 'Access-Control-Allow-Methods' 'GET, POST, OPTIONS';
-        '';
-      };
-    };
-
-    virtualHosts."walk.tris.fyi" = {
-      forceSSL = true;
-      enableACME = true;
-      locations."/" = {
-        proxyPass = "https://127.0.0.1:3030";
-      };
-    };
-
-    virtualHosts."wiki.tris.fyi" = {
-      forceSSL = true;
-      enableACME = true;
-      locations."/".extraConfig = "return 302 https://tris.fyi";
-      locations."/FieldNotes/LegalName".extraConfig = "return 302 https://tris.fyi/blog/legal-name.html";
-    };
   };
 
   # Firewall configuration
