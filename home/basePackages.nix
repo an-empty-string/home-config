@@ -76,9 +76,9 @@
     xmlstarlet
     zip
 
-    nomad
-    packer
-    rain
+    # nomad
+    # packer
+    # rain
 
     weechat
 
