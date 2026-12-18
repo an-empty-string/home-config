@@ -69,7 +69,7 @@
         add_header X-Clacks-Overhead "GNU Kathryn Jeannette Wilson";
       '';
       locations."/".root = "/var/www";
-      locations."/FieldNotes/LegalName".extraConfig = "return 302 /;";
+      locations."/FieldNotes/LegalName".extraConfig = "return 302 https://tris.fyi/legal_name.html;";
     };
 
     virtualHosts."f.tris.fyi" = {
