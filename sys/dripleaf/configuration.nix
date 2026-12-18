@@ -11,7 +11,7 @@
   time.timeZone = "America/New_York";
 
   programs.steam.enable = true;
-  virtualisation.libvirtd.enable = true;
+  # virtualisation.libvirtd.enable = true;
 
   hardware.sane.enable = true;
   services.hardware.bolt.enable = true;

@@ -64,21 +64,18 @@
     virtualHosts."tris.fyi" = {
       forceSSL = true;
       enableACME = true;
-      serverAliases = [ "www.tris.fyi" ];
+      serverAliases = [ "www.tris.fyi" "wiki.tris.fyi" ];
       extraConfig = ''
         add_header X-Clacks-Overhead "GNU Kathryn Jeannette Wilson";
       '';
-      locations."/" = {
-        root = "/var/www";
-      };
+      locations."/".root = "/var/www";
+      locations."/FieldNotes/LegalName".extraConfig = "return 302 /;";
     };
 
     virtualHosts."f.tris.fyi" = {
       forceSSL = true;
       enableACME = true;
-      locations."/" = {
-        root = "/var/www/f";
-      };
+      locations."/".root = "/var/www/f";
     };
   };
 
